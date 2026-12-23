@@ -1,4 +1,7 @@
-<!-- http://localhost:3000/offline?application=NGOE%20applications&authority=Healthcare%20Purchasing%20%26%20System%20Performance%20%7C%20Queensland%20Health -->
+<!--
+    http://localhost:3000/offline?application=NGOE%20applications&authority=Healthcare%20Purchasing%20%26%20System%20Performance%20%7C%20Queensland%20Health
+    https://www.logicly.com.au/offline?application=NGOE%20applications&authority=Healthcare%20Purchasing%20%26%20System%20Performance%20%7C%20Queensland%20Health
+-->
 <template>
   <div>
     <Herotext
