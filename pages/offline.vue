@@ -28,6 +28,8 @@
 </template>
 
 <script>
+import xss from "xss";
+
 function sanitizeQueryParam(value) {
   const text = Array.isArray(value) ? value[0] : value;
 
@@ -35,7 +37,11 @@ function sanitizeQueryParam(value) {
     return "";
   }
 
-  return text.replace(/[<>]/g, "").replace(/[\u0000-\u001F\u007F]/g, "").trim();
+  return xss(text, {
+    whiteList: {},
+    stripIgnoreTag: true,
+    stripIgnoreTagBody: ["script", "style"]
+  }).trim();
 }
 
 export default {
