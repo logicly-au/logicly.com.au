@@ -18,7 +18,7 @@
         </ul>
         <p class="mb-4 text-lg font-bold">Why is the service offline?</p>
         <p v-if="authority" class="mb-4 font-heavy">This shutdown was authorized by {{ authority }}.</p>
-        <p class="mb-4 font-light">This is a planned, precautionary shutdown—not the result of a security incident or outage. Taking the service offline while our support and engineering teams are away helps us proactively reduce risk and ensure everything runs smoothly when we return.</p>
+        <p class="mb-4 font-light">This is a planned, precautionary shutdown, not the result of a security incident or outage. Taking the service offline while our support and engineering teams are away helps us proactively reduce risk and ensure everything runs smoothly when we return.</p>
         <p class="mb-4 font-light">All your data remains safe and unchanged. We appreciate your patience and wish you a safe and relaxing holiday season!</p>
         <p class="mb-4 font-light">Need assistance? Contact us at <a href="mailto:support@logicly.com.au" class="text-logiclyblue underline">support@logicly.com.au</a></p>
         <p class="mb-4 font-light">Please be aware that support availability may be reduced over the holiday period.</p>
