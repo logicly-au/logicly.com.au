@@ -19,7 +19,8 @@
     "vue-dropdowns": "^1.1.2",
     "vue-gtag": "^1.16.1",
     "vue-select": "^3.16.0",
-    "vue-simple-accordion": "^0.1.0"
+    "vue-simple-accordion": "^0.1.0",
+    "xss": "^1.0.15"
   },
   "devDependencies": {
     "@nuxtjs/tailwindcss": "^6",
