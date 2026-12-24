@@ -31,7 +31,7 @@
 </template>
 
 <script>
-import xss from "xss";
+import DOMPurify from "dompurify";
 
 function sanitizeQueryParam(value) {
   const text = Array.isArray(value) ? value[0] : value;
@@ -40,10 +40,9 @@ function sanitizeQueryParam(value) {
     return "";
   }
 
-  return xss(text, {
-    whiteList: {},
-    stripIgnoreTag: true,
-    stripIgnoreTagBody: ["script", "style"]
+  return DOMPurify.sanitize(text, {
+    ALLOWED_TAGS: [],
+    ALLOWED_ATTR: []
   }).trim();
 }
 
