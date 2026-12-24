@@ -112,10 +112,8 @@
 
 <script>
 export default {
-  head() {
-    return {
-      title: "Our security · Logicly"
-    };
+  setup() {
+    useHead({ title: 'Our security · Logicly' })
   },
 };
 </script>

@@ -1,5 +1,5 @@
 <template>
   <div class="h-full">
-    <Nuxt />
+    <slot />
   </div>
 </template>

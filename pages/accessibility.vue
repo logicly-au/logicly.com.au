@@ -10,7 +10,7 @@
     <page-section altrow class="lg:py-8">
       <div class="flex justify-center ">
         <div class="justify-center mb-6">
-          <img width="120px" src="Accessibility.svg" alt="" />
+          <img width="120px" src="/Accessibility.svg" alt="" />
         </div>
       </div>
       <div class="px-0 xl:px-6">
@@ -40,10 +40,8 @@
 
 <script>
 export default {
-  head() {
-    return {
-      title: "Accessibility · Logicly"
-    };
+  setup() {
+    useHead({ title: 'Accessibility · Logicly' })
   },
 };
 </script>

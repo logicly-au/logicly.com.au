@@ -1,4 +1,4 @@
-i <template>
+<template>
 <page-section :altrow="altrow">
     <div class="grid grid-cols-12">
     <div class="col-span-12 xl:col-span-10 col-start-1 xl:col-start-2">
@@ -7,7 +7,6 @@ i <template>
         <p class="font-light text-lg">{{ subheading }}</p>
       </div>
     </div>
-  </div>
   </div>
 </page-section>
 </template>

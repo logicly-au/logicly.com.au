@@ -282,14 +282,8 @@
   </div>
 </template>
 
-<script>
-export default {
-  head() {
-    return {
-      title: "How we work · Logicly"
-    };
-  },
-};
+<script setup>
+useHead({ title: 'How we work · Logicly' })
 </script>
 
 <style>

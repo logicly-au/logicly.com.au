@@ -243,10 +243,8 @@
 
 <script>
 export default {
-  head() {
-    return {
-      title: "Why Logicly? · Logicly"
-    };
+  setup() {
+    useHead({ title: 'Why Logicly? · Logicly' })
   },
 };
 </script>

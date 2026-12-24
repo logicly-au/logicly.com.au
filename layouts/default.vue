@@ -3,7 +3,7 @@
     <RebrandNotification />
     <navbar />
     <main>
-      <Nuxt />
+      <slot />
     </main>
     <Footer />
   </div>

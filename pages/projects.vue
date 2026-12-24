@@ -14,10 +14,11 @@
       </h2>
     </div>
     <div class="flex flex-row flex-wrap items-center mt-10 force-break space-between justify-evenly">
-      <button 
-        @click.prevent="$router.push({ path: '/projects/' + category })" 
+      <NuxtLink
+        :to="'/projects/' + category"
         class="flex flex-col items-center py-2 lg:py-0" 
         v-for="category in categories"
+        :key="category"
       >
         <img 
           v-if="$route.params.slug == category" 
@@ -33,12 +34,12 @@
         <div class="pt-2 text-xs font-medium text-center capitalize sm:text-sm text-logiclytextgrey">
           {{ category }}
         </div>
-      </button>
+      </NuxtLink>
     </div>
   </page-section>
 
   <page-section>
-      <NuxtChild />
+      <NuxtPage />
   </page-section>
 
   <CTA
@@ -50,33 +51,24 @@
   </div>
 </template>
 
-<script>
-export default {
-  scrollToTop: true,
-  data() {
-    return {
-      categories: [],
-    };
-  },
-  head() {
-    return {
-      title: "Projects · Logicly"
-    };
-  },
-  methods: {
-    capitalize(str) {
-      return str.replace(/(^|[\s-])\S/g, function (match) {
-        return match.toUpperCase();
-      });
-    },
-  },
-   async created() {
-     let categories = await this.$content('projects').only(['category']).fetch();
-     let sortedCategories = categories.map(article => article.category).sort((a,b) => a.localeCompare(b));
+<script setup>
+const { data: projectRecords } = await useAsyncData('project-categories', () =>
+  queryCollection('projects').all(),
+)
+const categories = computed(() => [
+  ...new Set(
+    projectRecords.value
+      .map((project) => project.meta?.category)
+      .filter(Boolean)
+      .sort((a, b) => a.localeCompare(b)),
+  ),
+])
 
-     this.categories = new Set(sortedCategories);
-  },
+function capitalize(value) {
+  return value.replace(/(^|[\s-])\S/g, (match) => match.toUpperCase())
 }
+
+useHead({ title: 'Projects · Logicly' })
 </script>
 
 <style>

@@ -55,10 +55,8 @@ export default {
       return sanitizeQueryParam(this.$route.query.authority);
     }
   },
-  head() {
-    return {
-      title: "Scheduled Holiday Shutdown: We’re taking a break"
-    };
+  setup() {
+    useHead({ title: 'Scheduled Holiday Shutdown: We’re taking a break' })
   },
 };
 </script>

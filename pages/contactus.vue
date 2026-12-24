@@ -137,10 +137,8 @@ export default {
     return { backgroundUrl }
   },
 
-  head() {
-    return {
-      title: "Contact us · Logicly"
-    };
+  setup() {
+    useHead({ title: 'Contact us · Logicly' })
   },
 };
 

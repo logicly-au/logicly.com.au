@@ -13,7 +13,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-[120px_1fr] items-center gap-0 lg:gap-6 text-logiclytextgrey text-center sm:text-left mb-8">            
             <div class="flex justify-center lg:justify-end mb-2 sm:mb-0">
               <a href="https://bcorporation.net/">
-                <img class="inline-block w-24" width="150" src="B-Corp-Logo-Black-RGB.svg" alt="Certified B Corporation logo"/>
+                <img class="inline-block w-24" width="150" src="/B-Corp-Logo-Black-RGB.svg" alt="Certified B Corporation logo"/>
               </a>
             </div>
             <div class="space-y-1 flex flex-col justify-center items-center sm:items-start">
@@ -27,7 +27,7 @@
           </div>
           <div class="flex justify-center px-4 sm:px-0">
             <a href="https://www.dca.org.au/">
-              <img width="508px" src="DCA-Member-Banner-Small-blue.png" alt="Diversity Council Australia" />
+              <img width="508px" src="/DCA-Member-Banner-Small-blue.png" alt="Diversity Council Australia" />
             </a>
           </div>
         </div>
@@ -85,7 +85,7 @@
       </page-section>
 
       <page-section>
-        <img src="Our_mission.svg" alt="Circle with four cake pieces in different colours" class="content-center h-24"/>
+        <img src="/Our_mission.svg" alt="Circle with four cake pieces in different colours" class="content-center h-24"/>
   
           <div class="flex justify-center ">
             <div class="justify-center mb-6">
@@ -189,10 +189,8 @@
   
   <script>
   export default {
-    head() {
-      return {
-        title: "Our culture · Logicly"
-      };
+    setup() {
+      useHead({ title: 'Our culture · Logicly' })
     },
   };
   </script>

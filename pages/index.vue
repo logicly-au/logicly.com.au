@@ -11,7 +11,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-[120px_1fr] items-center gap-0 lg:gap-6 text-logiclytextgrey text-center sm:text-left">            
           <div class="flex justify-center lg:justify-end mb-2 sm:mb-0">
             <a href="https://bcorporation.net/">
-              <img class="inline-block w-24" width="150" src="B-Corp-Logo-Black-RGB.svg" alt="Certified B Corporation logo"/>
+              <img class="inline-block w-24" width="150" src="/B-Corp-Logo-Black-RGB.svg" alt="Certified B Corporation logo"/>
             </a>
           </div>
           <div class="space-y-1 flex flex-col justify-center items-center sm:items-start">
@@ -34,7 +34,7 @@
     />
 
     <page-section>
-      <img src="digital_system.svg" class="content-center h-24 px-12 mb-5" alt="A rounded rectangular outline with the words 'DIGITAL SYSTEM' centered inside"/>
+      <img src="/Digital_system.svg" class="content-center h-24 px-12 mb-5" alt="A rounded rectangular outline with the words 'DIGITAL SYSTEM' centered inside"/>
 
       <div class="grid content-center grid-cols-6 col-gap-4 mx-0 text-logiclytextgrey xl:mx-16">
 
@@ -371,10 +371,8 @@
 import { getCompanyAge } from '@/utils/companyAge'
 
 export default {
-  head() {
-    return {
-      title: "Logicly"
-    };
+  setup() {
+    useHead({ title: 'Logicly' })
   },
 
   computed: {

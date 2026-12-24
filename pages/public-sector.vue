@@ -91,10 +91,8 @@
 import { getCompanyAge } from '@/utils/companyAge'
 
 export default {
-  head() {
-    return {
-      title: "Public sector · Logicly"
-    };
+  setup() {
+    useHead({ title: 'Public sector · Logicly' })
   },
   data() {
     return {

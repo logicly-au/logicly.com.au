@@ -52,10 +52,8 @@
 import { getCompanyAge } from '@/utils/companyAge'
 
 export default {
-  head() {
-    return {
-      title: "About us"
-    };
+  setup() {
+    useHead({ title: 'About us' })
   },
 
   computed: {

@@ -31,7 +31,7 @@
         <label for="select-topics" class="sr-only">Filter by topic</label>
         <select id="select-topics" class="col-span-3 col-start-1 pb-2 border-b-2 sm:col-span-1 sm:col-start-3 border-logiclyorange bg-logiclylightgrey sm:pb-0" @change="updateHash()" v-model="category">
           <option value="" >All categories</option>
-          <option v-for="category in categories" :value="category">{{ category }}</option>
+          <option v-for="category in categories" :key="category" :value="category">{{ category }}</option>
         </select>
       </div>
     </page-section>
@@ -43,7 +43,7 @@
         <div class="col-span-12 projects-list">
           <ul class='articles'>
             <div class="grid gap-0 pb-4 xl:gap-5 xl:grid-cols-3 grid-rows-auto">
-              <li v-for="(article, index) in filteredArticles" class="col-span-3 xl:col-span-1" :class="{ 'xl:col-span-3': index === 0 }">
+              <li v-for="(article, index) in filteredArticles" :key="article.path" class="col-span-3 xl:col-span-1" :class="{ 'xl:col-span-3': index === 0 }">
                 <div class="grid grid-cols-1 pb-12" :class="{ 'grid-cols-3' : index === 0 }" >
                   <div class="col-span-1" :class="{ 'col-span-3 xl:col-span-2' : index === 0 }">
                     <NuxtLink :to="{ name: 'insights-slug', params: { slug: article.slug } }">
@@ -85,65 +85,43 @@
   </div>
 </template>
 
-<script>
-export default {
-  name: 'insights-index', 
-  data() {
-    return {
-      category: '',
-      articles: [],
-    };
-  },
-  head() {
-    return {
-      title: "Insights · Logicly"
-    };
-  },
-  computed: {
-    categories() {
-      let categories = this.articles.reduce((accum, item) => {
-        return accum.concat(item.categories);
-      }, []);
+<script setup>
+const { data: articles } = await useAsyncData('insights', async () =>
+  (await queryCollection('insights').all()).map((article) => ({
+    ...article,
+    ...article.meta,
+    slug: article.path.split('/').pop(),
+  })),
+)
 
-      return new Set(categories);
-    },
+const category = ref('')
+const route = useRoute()
+const router = useRouter()
+const categories = computed(
+  () => new Set(articles.value.flatMap((article) => article.categories || [])),
+)
+const filteredArticles = computed(() => {
+  const filtered = category.value
+    ? articles.value.filter((article) => (article.categories || []).includes(category.value))
+    : articles.value
 
-    filteredArticles() {
-      let articles = this.category 
-        ? this.articles.filter(article => article.categories.indexOf(this.category) !== -1)
-        : this.articles;
+  return [...filtered].sort((a, b) => new Date(b.date) - new Date(a.date))
+})
 
-      return articles.sort((a, b) => new Date(b.date) - new Date(a.date));
-    },
-  },
-  methods: {
-    updateHash() {
-      this.$router.push({ name: this.$route.name, hash: `#${this.category}` });
-    },
-  },
-  async created() {
-    this.articles = await this.$content('insights').fetch();
-
-    let category = decodeURIComponent(this.$route.hash.replace(/^#/, ''));
-    if (category && this.categories.has(category)) {
-      this.category = category;
-    }
-
-  },
-  watch: {
-    '$route.hash': {
-      immediate: true,
-      handler(newHash) {
-        const category = decodeURIComponent(newHash.replace(/^#/, ''));
-        if (category && this.categories.has(category)) {
-          this.category = category;
-        } else {
-          this.category = '';
-        }
-      },
-    },
-  },
+function updateHash() {
+  router.push({ name: route.name, hash: `#${category.value}` })
 }
+
+watch(
+  () => route.hash,
+  (hash) => {
+    const selectedCategory = decodeURIComponent(hash.replace(/^#/, ''))
+    category.value = categories.value.has(selectedCategory) ? selectedCategory : ''
+  },
+  { immediate: true },
+)
+
+useHead({ title: 'Insights · Logicly' })
 </script>
 
 <style>

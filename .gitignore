@@ -68,6 +68,10 @@ typings/
 # nuxt.js build output
 .nuxt
 
+# Nuxt 3/4 build output and content database
+.output
+.data
+
 # Nuxt generate
 dist
 

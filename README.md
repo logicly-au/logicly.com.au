@@ -1,20 +1,16 @@
 # logicly.com.au Site
 
-[Nuxt](https://nuxt.com/)-based site, wrapped in [Docker](https://www.docker.com/)
-containers. Note this is currently using [Nuxt v2](https://v2.nuxt.com/).
+[Nuxt 4](https://nuxt.com/)-based static site, wrapped in
+[Docker](https://www.docker.com/) containers. Markdown pages are managed with
+[Nuxt Content](https://content.nuxt.com/).
 
 All scripts below are to be run from the top-level (checkout) directory.
 
 
 ## Developer Workflow
 
-Modify `package.json` as needed for any version updates. Then continue to
-the subsequent sections.
-
-We should use version strings that allow upgrading minor/patch versions, e.g.
-`^5.3.3` in `package.json`. Major version changes should require explicit
-effort, modifying `package.json` as Javascript frameworks tends to have poor
-backward compatibility.
+Node.js 22.22.3 or newer is required. Commit `package-lock.json` whenever
+dependencies change; CI installs the exact locked dependency tree with `npm ci`.
 
 
 ## Author Workflow
@@ -37,13 +33,10 @@ The following steps assume you are in the correct branch.
 Run the following to install dependencies locally:
 
 ```bash
-docker compose --profile cli run --rm npm install
+docker compose --profile cli run --rm npm ci
 ```
 
-This will potentially also update `package-lock.json`.
-
-Be sure to commit any changes to `package-lock.json` if everything is working
-correctly.
+This installs the exact dependency versions recorded in `package-lock.json`.
 
 Here is an example to run an `audit` on our packages.
 
@@ -84,7 +77,7 @@ docker compose logs -f
 
 ## Test generation
 
-This will generate a local static version of the site in the `dist` folder.
+This will generate a local static version of the site in `.output/public`.
 
 It is most useful for testing that the deployment will work as this command
 is the same as that run by github.com's actions.

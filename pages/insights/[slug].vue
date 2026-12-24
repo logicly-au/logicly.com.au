@@ -40,7 +40,7 @@
 
     <page-section>
       <div class="text-logiclytextgrey article-page">
-        <nuxt-content :document="article" />
+        <ContentRenderer :value="article" />
       </div>
 
       <div class="grid grid-cols-12">
@@ -104,55 +104,56 @@
   </div>
 </template>
 
-<script>
-export default {
-  data() {
-    return {
-      category: '',
-      articles: [],
-    };
-  },
-  head() {
-    return {
-      title: "Logicly Insights - " + this.article.title,
-      link: [
-        {
-          rel: 'canonical',
-          href: 'https://www.logicly.com.au' + this.$route.path
-        }
-      ],
-      meta: [
-      {
-        hid: 'og:title',
-        name: 'og:title',
-        property: 'og:title',
-        content: "Logicly Insights - " + this.article.title,
-      },
-      {
-        hid: 'description',
-        name: 'description',
-        property: 'description',
-        content: this.article.description
-      },
-      {
-        hid: 'og:url',
-        name: 'og:url',
-        property: 'og:url',
-        content: 'https://www.logicly.com.au' + this.$route.path
-      },
-    ],
-    };
-  },
-  computed: {
-  },
-  methods: { },
-    async asyncData({ $content, params }) {
-      const article = await $content('insights', params.slug).fetch();
-      const related = await $content('insights').where({'categories': { $containsAny: article.categories }, 'slug': { $ne: article.slug }}).fetch();
+<script setup>
+const route = useRoute()
+const { data } = await useAsyncData(`insight-${route.params.slug}`, async () => {
+  const articleDocument = await queryCollection('insights')
+    .path(`/insights/${route.params.slug}`)
+    .first()
 
-      return { article, related };
-    },
+  if (!articleDocument) {
+    throw createError({ statusCode: 404, statusMessage: 'Article not found' })
   }
+
+  const article = {
+    ...articleDocument,
+    ...articleDocument.meta,
+    slug: articleDocument.path.split('/').pop(),
+  }
+  const articles = (await queryCollection('insights').all()).map((item) => ({
+    ...item,
+    ...item.meta,
+    slug: item.path.split('/').pop(),
+  }))
+  const articleCategories = article.categories || []
+  const related = articles
+    .filter((item) =>
+      item.path !== article.path &&
+      (item.categories || []).some((category) => articleCategories.includes(category))
+    )
+    .map((item) => ({
+      ...item,
+      slug: item.path.split('/').pop(),
+      link: item.path,
+    }))
+
+  return { article, related }
+})
+
+const article = computed(() => data.value.article)
+const related = computed(() => data.value.related)
+const title = computed(() => `Logicly Insights - ${article.value.title}`)
+const canonical = computed(() => `https://www.logicly.com.au${route.path}`)
+
+useHead({
+  title,
+  link: [{ rel: 'canonical', href: canonical }],
+  meta: [
+    { property: 'og:title', content: title },
+    { name: 'description', content: computed(() => article.value.description || '') },
+    { property: 'og:url', content: canonical },
+  ],
+})
 </script>
 
 <style>

@@ -76,10 +76,8 @@
 
 <script>
 export default {
-  head() {
-    return {
-      title: "Privacy · Logicly"
-    };
+  setup() {
+    useHead({ title: 'Privacy · Logicly' })
   },
 };
 </script>

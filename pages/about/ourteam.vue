@@ -163,10 +163,8 @@
 
 <script>
 export default {
-  head() {
-    return {
-      title: "Our team · Logicly"
-    };
+  setup() {
+    useHead({ title: 'Our team · Logicly' })
   },
 };
 </script>

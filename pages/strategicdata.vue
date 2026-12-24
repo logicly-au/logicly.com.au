@@ -31,10 +31,8 @@ export default {
     created() {
         setTimeout( () => this.$router.push({ path: '/'}), 10000);
     },
-    head() {
-    return {
-        title: "Strategic Data is now called Logicly · Logicly"
-    };
+    setup() {
+        useHead({ title: 'Strategic Data is now called Logicly · Logicly' })
     },
     data() {
         return {

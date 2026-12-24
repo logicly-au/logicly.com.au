@@ -223,10 +223,8 @@
 import { getCompanyAge } from '@/utils/companyAge'
 
 export default {
-  head() {
-    return {
-      title: "Why Logicly? · Logicly"
-    };
+  setup() {
+    useHead({ title: 'Why Logicly? · Logicly' })
   },
 
     computed: {

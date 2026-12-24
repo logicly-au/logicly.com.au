@@ -15,7 +15,7 @@ export default {
     return { show: true };
   },
 
-  created() {
+  mounted() {
     const storageKey = 'stratdatrebrandseen';
 
     if (localStorage.getItem(storageKey)) {

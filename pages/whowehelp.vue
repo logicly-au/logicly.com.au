@@ -42,18 +42,18 @@
     <page-section>
       <div class="text-logiclytextgrey">
         <h2 class="text-xl sm:text-2xl font-semibold text-center mb-10 lg:mb-12 xl:mb-16 sm:-mt-16 md:-mt-20">We work with clients across different industries to understand their internal and external stakeholders so that the systems we build really do meet their needs.</h2>
-        <vsa-list>
+        <div class="audience-accordions divide-y divide-gray-300">
           <!-- Here you can use v-for to loop through items  -->
-          <vsa-item id="researchers" class="grid content-center">
-            <vsa-heading>
+          <details id="researchers" class="grid content-center py-4">
+            <summary class="cursor-pointer list-none">
               <div class="grid grid-cols-5 lg:grid-cols-11">
                 <div class="col-span-1"><img src="/Researchers.svg" alt="Checklist icon" class="w-8 lg:w-10" /></div>
                 <div class="flex flex-col justify-center col-span-4 lg:col-span-10 pl-6 md:pl-8 lg:pl-12 lg:ml-2">
                   <h3 class="font-semibold text-lg sm:text-xl text-left">Researchers</h3>
                 </div>
               </div>
-            </vsa-heading>
-            <vsa-content>
+            </summary>
+            <div class="pt-4">
               <div class="grid grid-cols-11">
                 <div class="col-span-11 lg:col-span-10 col-start-1 lg:col-start-3 lg:-ml-4 xl:-ml-12 pl-0 lg:pl-2 xl:pl-3">
                   <h4 class="text-sm sm:text-base font-bold pb-1">Our Senior Consultants have a long history of working with research, and we understand how to help researchers:</h4>
@@ -67,20 +67,20 @@
                   </ul>
                 </div>
               </div>
-            </vsa-content>
-          </vsa-item>
+            </div>
+          </details>
 
-          <vsa-item id="government" class="grid content-center">
-            <vsa-heading>
+          <details id="government" class="grid content-center py-4">
+            <summary class="cursor-pointer list-none">
               <div class="grid grid-cols-5 lg:grid-cols-11">
                 <div class="col-span-1 accordion-img"><img src="/Government.svg" alt="Government icon" class="lg:w-12" /></div>
                 <div class="flex flex-col justify-center col-span-4 lg:col-span-10 pl-6 md:pl-8 lg:pl-12">
                   <h3 class="font-semibold text-lg sm:text-xl text-left">Government</h3>
                 </div>
               </div>
-            </vsa-heading>
+            </summary>
 
-            <vsa-content>
+            <div class="pt-4">
               <div class="grid grid-cols-11">
                 <div class="col-span-11 lg:col-span-10 col-start-1 lg:col-start-3 lg:-ml-4 xl:-ml-12 pl-0 lg:pl-2 xl:pl-3">
                   <h4 class="text-sm sm:text-base font-bold pb-1">Over 20 years we’ve partnered with our government clients to understand their stakeholders, help design empathic technical solutions and manage the implementation of complex projects. We will work with you to:</h4>
@@ -97,20 +97,20 @@
                   </ul>
                 </div>
               </div>
-            </vsa-content>
-          </vsa-item>
+            </div>
+          </details>
 
-          <vsa-item id="health" class="grid content-center">
-            <vsa-heading>
+          <details id="health" class="grid content-center py-4">
+            <summary class="cursor-pointer list-none">
               <div class="grid grid-cols-5 lg:grid-cols-11">
                 <div class="col-span-1"><img src="/Health.svg" alt="Health icon" class="w-10 lg:w-12" /></div>
                 <div class="flex flex-col justify-center col-span-4 lg:col-span-10 pl-4 sm:pl-5 md:pl-8 lg:pl-12">
                   <h3 class="font-semibold text-lg sm:text-xl text-left">Health</h3>
                 </div>
               </div>
-            </vsa-heading>
+            </summary>
 
-            <vsa-content>
+            <div class="pt-4">
               <div class="grid grid-cols-11">
                 <div class="col-span-11 lg:col-span-10 col-start-1 lg:col-start-3 lg:-ml-4 xl:-ml-12 pl-0 lg:pl-2 xl:pl-3">
                   <h4 class="text-sm sm:text-base font-bold pb-1">Logicly understands the requirements of data management in health settings. Throughout our history we’ve worked with clients to:</h4>
@@ -125,11 +125,11 @@
                   </ul>
                 </div>
               </div>
-            </vsa-content>
-          </vsa-item>
+            </div>
+          </details>
 
-          <vsa-item id="education" class="grid content-center">
-            <vsa-heading>
+          <details id="education" class="grid content-center py-4">
+            <summary class="cursor-pointer list-none">
               <div class="grid grid-cols-5 lg:grid-cols-11">
                 <div class="col-span-1">
                   <img src="/Education.svg" alt="Graduation hat icon" class="w-10 lg:w-12" />
@@ -138,8 +138,8 @@
                   <h3 class="font-semibold text-lg sm:text-xl text-left">Education</h3>
                 </div>
               </div>
-            </vsa-heading>
-            <vsa-content>
+            </summary>
+            <div class="pt-4">
               <div class="grid grid-cols-11">
                 <div class="col-span-11 lg:col-span-10 col-start-1 lg:col-start-3 lg:-ml-4 xl:-ml-12 pl-0 lg:pl-2 xl:pl-3">
                   <h4 class="text-sm sm:text-base font-bold pb-1">With experience running multiple large census projects across schools and kindergartens to small, time-sensitive data collections regarding attendance and expenditure, Logicly has worked with the education sector to:</h4>
@@ -151,21 +151,21 @@
                   </ul>
                 </div>
               </div>
-            </vsa-content>
-          </vsa-item>
+            </div>
+          </details>
 
-          <vsa-item id="non-government" class="grid content-center">
-            <vsa-heading>
+          <details id="non-government" class="grid content-center py-4">
+            <summary class="cursor-pointer list-none">
               <div class="grid grid-cols-5 lg:grid-cols-11">
                 <div class="col-span-1">
-                  <img src="Non-Government.svg" alt="Hand and heart icon" class="w-10 lg:w-12" />
+                  <img src="/Non-Government.svg" alt="Hand and heart icon" class="w-10 lg:w-12" />
                 </div>
                 <div class="flex flex-col justify-center col-span-4 lg:col-span-10 pl-4 sm:pl-5 md:pl-8 lg:pl-12">
                   <h3 class="text-left text-lg sm:text-xl font-semibold -mr-10">Non-government</h3>
                 </div>
               </div>
-            </vsa-heading>
-            <vsa-content>
+            </summary>
+            <div class="pt-4">
               <div class="grid grid-cols-11">
                 <div class="col-span-11 lg:col-span-10 col-start-1 lg:col-start-3 lg:-ml-4 xl:-ml-12 pl-0 lg:pl-2 xl:pl-3">
                   <h4 class="text-sm sm:text-base font-bold pb-1">Logicly’s hands on approach means we can work with the subject matter experts to help them:</h4>
@@ -177,11 +177,11 @@
                   </ul>
                 </div>
               </div>
-            </vsa-content>
-          </vsa-item>
+            </div>
+          </details>
 
-          <vsa-item id="corporate" class="grid content-center">
-            <vsa-heading>
+          <details id="corporate" class="grid content-center py-4">
+            <summary class="cursor-pointer list-none">
               <div class="grid grid-cols-5 lg:grid-cols-11">
                 <div class="col-span-1">
                   <img src="/Corporate.svg" alt="Office icon" class="w-10 lg:w-12" />
@@ -190,8 +190,8 @@
                   <h3 class="font-semibold text-lg sm:text-xl text-left">Corporate</h3>
                 </div>
               </div>
-            </vsa-heading>
-            <vsa-content>
+            </summary>
+            <div class="pt-4">
               <div class="grid grid-cols-11">
                 <div class="col-span-11 lg:col-span-10 col-start-1 lg:col-start-3 lg:-ml-4 xl:-ml-12 pl-0 lg:pl-2 xl:pl-3">
                   <h4 class="text-sm sm:text-base font-bold pb-1">Over the past 20 years we’ve worked with a number of corporate clients to:</h4>
@@ -207,9 +207,9 @@
                   </ul>
                 </div>
               </div>
-            </vsa-content>
-          </vsa-item>
-        </vsa-list>
+            </div>
+          </details>
+        </div>
       </div>
     </page-section>
 
@@ -244,32 +244,14 @@
 
 <script>
 import backgroundUrl from '~/assets/images/Logicly-who-we-help-header-our-clients-approach-us-with-a-range-of-challenges.jpg';
-import {
-  VsaList,
-  VsaItem,
-  VsaHeading,
-  VsaContent,
-  VsaIcon
-} from 'vue-simple-accordion';
-import 'vue-simple-accordion/dist/vue-simple-accordion.css';
-
 export default {
-  components: {
-    VsaList,
-    VsaItem,
-    VsaHeading,
-    VsaContent,
-    VsaIcon
-  },
   data() {
     return {
       backgroundUrl
     }
   },
-  head() {
-    return {
-      title: "Who we help · Logicly"
-    };
+  setup() {
+    useHead({ title: 'Who we help · Logicly' })
   },
 
   mounted() {
@@ -304,7 +286,7 @@ export default {
       const target = document.getElementById(id);
       if (!target) return;
 
-      const trigger = target.querySelector('.vsa-item__trigger');
+      const trigger = target.querySelector('summary');
 
       const scrollToItem = () => {
         const header = document.querySelector('.site-header, header, .header, .sticky-header');
@@ -313,9 +295,9 @@ export default {
         window.scrollTo({ top, behavior: 'smooth' });
       };
 
-      const delay = target.classList.contains('vsa-item--is-active') ? 40 : 1;
+      const delay = target.open ? 40 : 1;
 
-      if (trigger && !target.classList.contains('vsa-item--is-active')) {
+      if (trigger && !target.open) {
         trigger.click();
       }
 
@@ -328,6 +310,45 @@ export default {
 
 
 <style>
+
+.audience-accordions details {
+  border-top: 1px solid #e84e1b;
+  min-height: 5rem;
+}
+
+.audience-accordions details:last-child {
+  border-bottom: 1px solid #e84e1b;
+}
+
+.audience-accordions details > summary {
+  display: block;
+}
+
+.audience-accordions details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.audience-accordions details > summary::after {
+  content: '+';
+  float: right;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.audience-accordions details[open] > summary::after {
+  content: '−';
+}
+
+.audience-accordions details > summary:hover,
+.audience-accordions details > summary:focus-visible {
+  background-color: #e84e1b;
+  color: white;
+}
+
+.audience-accordions details > summary:hover img,
+.audience-accordions details > summary:focus-visible img {
+  filter: brightness(0) saturate(100%) invert(100%);
+}
 
 .overlay-height {
   height: 485px;
@@ -357,60 +378,5 @@ export default {
   }
 }
 
-
-/* VSA-list Overrides */
-.vsa-item__trigger__icon--is-default {
-  width:40px!important;
-  transform: rotate(270deg);
-}
-
-.vsa-list {
-  --vsa-border-width: 0px;
-  max-width:100%;
-  border:none;
-  border-bottom:1px solid #e84e1b!important;
-}
-
-.vsa-item {
-  border:none;
-  border-top:1px solid #e84e1b!important;
-  min-height: 5rem;
-}
-
-.vsa-item__trigger:hover {
-  background-color:#e84e1b!important;
-  color:white!important;
-  margin-bottom: 0px;
-  min-height: 5rem;
-}
-
-.vsa-item__trigger:focus {
-  background-color:#e84e1b!important;
-  color:white!important;
-  margin-bottom: 0px;
-  min-height: 5rem;
-}
-
-
-.vsa-item--is-active .vsa-item__heading {
-  border-bottom:none!important;
-}
-
-.vsa-item__trigger__icon--is-default::before, .vsa-item__trigger__icon--is-default::after {
-  background-color:#9c9b9b;
-}
-
-.vsa-list {
-  --vsa-min-width: 280px;
-}
-
-
-.vsa-item__trigger:hover img {
-  filter: brightness(0) saturate(100%) invert(100%);
-}
-
-.vsa-item__trigger:focus img {
-  filter: brightness(0) saturate(100%) invert(100%);
-}
 
 </style>

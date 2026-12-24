@@ -194,10 +194,8 @@
 
 <script>
 export default {
-  head() {
-    return {
-      title: "Research · Logicly"
-    };
+  setup() {
+    useHead({ title: 'Research · Logicly' })
   },
   data() {
     return {

@@ -11,10 +11,10 @@
         <ul>
           <li><NuxtLink to="/" exact v-on:click.native="display_menu(true);close_all_menu()" class="hover:underline">home</NuxtLink></li>
           <li class="drop">
-            <a v-on:click="display_drop_menu()" class="cursor-pointer" :class="{ 'nuxt-link-exact-active': aboutActive }">
+            <a v-on:click="display_drop_menu($event)" class="cursor-pointer" :class="{ 'nuxt-link-exact-active': aboutActive }">
               about
             </a>
-            <i class="cursor-pointer chevron-down" @click="display_drop_menu()"></i>
+            <i class="cursor-pointer chevron-down" @click="display_drop_menu($event)"></i>
             <ul class="drop_menu">
               <li>
                 <NuxtLink to="/about/us" class="hover:underline" v-on:click.native="display_menu(true);close_all_menu()">about us</NuxtLink>
@@ -63,32 +63,37 @@ export default {
       return this.$route.path.startsWith('/about/');
     },
   },
-  created() {
-    let vm = this;
-
-    window.onscroll = function() {
-      if(!document.getElementById("loader")){
-        vm.close_all_menu();
-        var header = document.getElementsByTagName("header")[0];
-        if(Math.abs(vm.last_scroll - this.scrollY) <= 5) return;
-
-        // If small keep the top menu sticky.
-        if (window.innerWidth < 1024) {
-          header.style.top = "0";
-        } else {
-          (this.scrollY < vm.last_scroll) ? header.style.top = "0" : header.style.top = "-" + header.clientHeight + "px" ;
-        }
-
-        vm.last_scroll = this.scrollY;
-      }
-    }
-
-    window.addEventListener("resize", function(event) {
-      vm.close_all_menu();
-      document.getElementsByTagName("body")[0].classList.remove("display_menu");
-    });
+  mounted() {
+    window.addEventListener('scroll', this.handleScroll)
+    window.addEventListener('resize', this.handleResize)
+  },
+  beforeUnmount() {
+    window.removeEventListener('scroll', this.handleScroll)
+    window.removeEventListener('resize', this.handleResize)
   },
   methods: {
+    handleScroll() {
+      if (document.getElementById('loader')) return
+
+      this.close_all_menu()
+      const header = document.getElementsByTagName('header')[0]
+      if (!header) return
+
+      const scrollY = window.scrollY
+      if (Math.abs(this.last_scroll - scrollY) <= 5) return
+
+      if (window.innerWidth < 1024) {
+        header.style.top = '0'
+      } else {
+        header.style.top = scrollY < this.last_scroll ? '0' : `-${header.clientHeight}px`
+      }
+
+      this.last_scroll = scrollY
+    },
+    handleResize() {
+      this.close_all_menu()
+      document.getElementsByTagName('body')[0].classList.remove('display_menu')
+    },
     close_all_menu() {
       var lis = document.getElementById("menu").getElementsByTagName("li");
       Array.from(lis).forEach(function(e){
@@ -113,7 +118,7 @@ export default {
       */
       delay == true ? setTimeout(fn, 200) : fn();
     },
-    display_drop_menu() {
+    display_drop_menu(event) {
       var drop_menu = document.getElementsByClassName("drop_menu")[0];
       var drop_menus = document.getElementsByClassName("drop_menu");
       var chevron = document.getElementsByClassName("cursor-pointer chevron-down");
